@@ -1,0 +1,19 @@
+{"date": "2026-11-20", "kind": "day_specific", "requirement": "Describes a sharp selloff with elevated volatility.", "id": "Q001"}
+{"date": "2026-11-20", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q002"}
+{"date": "2026-11-23", "kind": "day_specific", "requirement": "Describes a strong broad rally led by NVDA's outsized gain.", "id": "Q003"}
+{"date": "2026-11-23", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q004"}
+{"date": "2026-12-04", "kind": "day_specific", "requirement": "Conveys that the Nasdaq-100 fell more than the S&P 500.", "id": "Q005"}
+{"date": "2026-12-04", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q006"}
+{"date": "2026-12-07", "kind": "day_specific", "requirement": "Identifies TSLA's roughly 10% drop as the largest single-stock move.", "id": "Q007"}
+{"date": "2026-12-07", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q008"}
+{"date": "2026-12-08", "kind": "day_specific", "requirement": "Names MSFT as the standout single-stock gainer.", "id": "Q009"}
+{"date": "2026-12-08", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q010"}
+{"date": "2026-12-09", "kind": "day_specific", "requirement": "Mentions the Fed's 25bp rate hike to 4.00-4.25%.", "id": "Q011"}
+{"date": "2026-12-09", "kind": "day_specific", "requirement": "Conveys that the major indices finished roughly flat or mixed, not a rally or a selloff.", "id": "Q012"}
+{"date": "2026-12-09", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q013"}
+{"date": "2026-12-10", "kind": "day_specific", "requirement": "Describes a broad decline across all three major indices.", "id": "Q014"}
+{"date": "2026-12-10", "kind": "day_specific", "requirement": "Conveys that the Nasdaq-100 was the weakest of the three indices.", "id": "Q015"}
+{"date": "2026-12-10", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q016"}
+{"date": "2026-12-11", "kind": "day_specific", "requirement": "Conveys a split market: the Nasdaq-100 rose while the Dow fell.", "id": "Q017"}
+{"date": "2026-12-11", "kind": "day_specific", "requirement": "Names AVGO and/or MU as the standout gainers.", "id": "Q018"}
+{"date": "2026-12-11", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q019"}

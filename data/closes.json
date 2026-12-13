@@ -1,0 +1,84 @@
+{
+  "_provenance": "Verified market closes supplied by the project owner (brief v1, 2026-12-13). Values are strings so the source's precision is preserved; tolerance is derived from the number of decimals given. Nothing here is invented. Fields that the source did not supply are simply absent.",
+  "days": {
+    "2026-11-20": {
+      "indices": {"SPX": {"close": "6910.39", "pct": "-3.70"}},
+      "vix": "35.89",
+      "stocks": {"NVDA": {"close": "125.53", "pct": "-14.01"}},
+      "events": []
+    },
+    "2026-11-23": {
+      "indices": {
+        "SPX": {"close": "7237.17", "pct": "4.73"},
+        "NDX": {"close": "26746.10", "pct": "6.86"}
+      },
+      "vix": "26.62",
+      "stocks": {"NVDA": {"close": "165.05", "pct": "31.5"}},
+      "events": []
+    },
+    "2026-12-04": {
+      "indices": {
+        "SPX": {"close": "7297.07", "pct": "-1.47"},
+        "NDX": {"pct": "-2.59"}
+      },
+      "stocks": {"NVDA": {"pct": "-7.81"}},
+      "events": []
+    },
+    "2026-12-07": {
+      "indices": {
+        "SPX": {"close": "7222.54", "pct": "-1.02"},
+        "NDX": {"pct": "-1.64"}
+      },
+      "vix": "23.26",
+      "stocks": {
+        "TSLA": {"close": "368.12", "pct": "-10.36"},
+        "NVDA": {"close": "130.87", "pct": "-5.72"}
+      },
+      "events": []
+    },
+    "2026-12-08": {
+      "indices": {
+        "SPX": {"close": "7257.08", "pct": "0.48"},
+        "NDX": {"pct": "0.90"},
+        "DJI": {"pct": "0.63"}
+      },
+      "vix": "21.83",
+      "stocks": {"MSFT": {"close": "476.88", "pct": "4.0"}},
+      "events": []
+    },
+    "2026-12-09": {
+      "indices": {
+        "SPX": {"close": "7258.07", "pct": "0.01"},
+        "NDX": {"pct": "0.60"},
+        "DJI": {"pct": "-0.01"}
+      },
+      "vix": "20.73",
+      "stocks": {"NVDA": {"close": "132.82", "pct": "2.3"}},
+      "events": ["The Federal Reserve raised its federal funds target range by 25bp to 4.00-4.25%."]
+    },
+    "2026-12-10": {
+      "indices": {
+        "SPX": {"close": "7046.57", "pct": "-2.91"},
+        "NDX": {"close": "25980.12", "pct": "-3.25"},
+        "DJI": {"close": "49148.59", "pct": "-3.13"}
+      },
+      "vix": "26.23",
+      "stocks": {"NVDA": {"close": "125.57", "pct": "-5.46"}},
+      "events": []
+    },
+    "2026-12-11": {
+      "indices": {
+        "SPX": {"close": "7066.17", "pct": "0.28"},
+        "NDX": {"pct": "1.28"},
+        "DJI": {"pct": "-0.31"}
+      },
+      "vix": "23.25",
+      "stocks": {
+        "NVDA": {"pct": "-0.43"},
+        "AVGO": {"pct": "8.72"},
+        "MU": {"pct": "6.62"}
+      },
+      "events": []
+    }
+  }
+}
