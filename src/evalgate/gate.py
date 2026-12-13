@@ -1,9 +1,10 @@
 """The CI gate. Cheapest checks first; stop before spending money if they fail.
 
   Stage 0  reference check on input data      code    free
-  Stage 1  checker self-test on planted traps  code    free
+  Stage 1  checker + rules self-test on traps  code    free
   Stage 2  run the summarizer on 8 sessions    model
   Stage 3  tier 1: every number                code    free
+  Stage 3b written-down rules (SPEC.md)        code    free
   Stage 4  tier 2: narrative quality           judge
   Stage 5  judge self-test on planted traps    judge
 
@@ -22,7 +23,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-from . import checks, pipeline
+from . import checks, pipeline, rules
 from .llm import CONFIG, ROOT, CallStats
 
 GOLDEN = ROOT / "golden"
@@ -66,6 +67,21 @@ def stage_checker_selftest(traps: list[dict], facts: list[dict]) -> dict:
     return {"rows": rows, "rate": rate, "passed": rate >= T["checker_trap_catch"]}
 
 
+def stage_rules_selftest(traps: list[dict]) -> dict:
+    """Each rule must fire on the planted narrative it owns, and no rule may fire on a good control.
+    A rule that false-alarms on good text would make the gate flaky in a new way."""
+    rows = []
+    for tr in (t for t in traps if t["kind"] == "narrative" and (t.get("code_rule") or t["label"] == "good")):
+        hits = {k: v for k, v in rules.check(pipeline.build_snapshot(tr["date"]), {"narrative": tr["narrative"]},
+                                             rules.PROSE_RULES).items() if v}
+        want = tr.get("code_rule")
+        correct = (want in hits) if want else not hits
+        rows.append({"id": tr["id"], "what": tr["what"], "label": tr["label"], "expected_rule": want,
+                     "fired": sorted(hits), "correct": correct})
+    rate = sum(r["correct"] for r in rows) / len(rows)
+    return {"rows": rows, "rate": rate, "passed": rate >= T["rules_selftest"]}
+
+
 def _criteria_for(date: str, qual: list[dict]) -> tuple[list[dict], list[dict]]:
     from .judge import UNIVERSAL_CRITERIA
     day_items = [q for q in qual if q["date"] == date and q["kind"] == "day_specific"]
@@ -85,7 +101,9 @@ def run_full(skip_judge_selftest: bool = False) -> int:
     report["stages"]["reference"] = ref
     selftest = stage_checker_selftest(traps, facts)
     report["stages"]["checker_selftest"] = selftest
-    if not (ref["passed"] and selftest["passed"]):
+    rself = stage_rules_selftest(traps)
+    report["stages"]["rules_selftest"] = rself
+    if not (ref["passed"] and selftest["passed"] and rself["passed"]):
         report["blocked_at"] = "preflight"
         return finish(report, calls)
 
@@ -104,10 +122,17 @@ def run_full(skip_judge_selftest: bool = False) -> int:
                           "expected": f["expected"], "got": got, "pass": ok})
     t1 = sum(r["pass"] for r in fact_rows) / len(fact_rows)
 
-    # Tier 2: narrative, by judge.
+    # Written-down rules (SPEC.md), by code: one row per day per rule.
+    rule_rows = []
+    for d in days:
+        for rid, problems in rules.check(snaps[d], summaries[d]).items():
+            rule_rows.append({"date": d, "rule": rid, "pass": not problems, "problems": problems})
+    tr = sum(r["pass"] for r in rule_rows) / len(rule_rows)
+
+    # Tier 2: headline + narrative, by judge.
     def grade_day(d):
         crit, _ = _criteria_for(d, qual)
-        return judge.grade(snaps[d], summaries[d]["narrative"], crit)
+        return judge.grade(snaps[d], judge.text_of(summaries[d]), crit)
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         verdicts = dict(zip(days, ex.map(grade_day, days)))
@@ -144,6 +169,7 @@ def run_full(skip_judge_selftest: bool = False) -> int:
     report["summaries"] = summaries
     report["stages"].update({
         "tier1_numeric": {"rate": t1, "passed": t1 >= T["tier1_numeric"], "rows": fact_rows},
+        "rules": {"rate": tr, "passed": tr >= T["rules"], "rows": rule_rows},
         "tier2_qualitative": {"rate": t2, "passed": t2 >= T["tier2_qualitative"], "rows": qual_rows},
         "judge_selftest": {"rate": agree, "passed": agree is None or agree >= T["judge_agreement"], "rows": judge_rows},
     })
@@ -194,8 +220,10 @@ def render_md(r: dict) -> str:
 
     line("Reference data check", f"{len(s['reference']['problems'])} problems", "0", s["reference"]["passed"])
     line("Checker catches planted numeric errors", pct(s["checker_selftest"]["rate"]), pct(T["checker_trap_catch"]), s["checker_selftest"]["passed"])
+    line("Rules catch planted narratives, spare controls", pct(s["rules_selftest"]["rate"]), pct(T["rules_selftest"]), s["rules_selftest"]["passed"])
     if "tier1_numeric" in s:
         line("Tier 1: every number correct", pct(s["tier1_numeric"]["rate"]), pct(T["tier1_numeric"]), s["tier1_numeric"]["passed"])
+        line("Written-down rules (SPEC.md)", pct(s["rules"]["rate"]), pct(T["rules"]), s["rules"]["passed"])
         line("Tier 2: narrative quality", pct(s["tier2_qualitative"]["rate"]), pct(T["tier2_qualitative"]), s["tier2_qualitative"]["passed"])
         line("Judge agrees with human labels", pct(s["judge_selftest"]["rate"]), pct(T["judge_agreement"]), s["judge_selftest"]["passed"])
         oa = r["overall_accuracy"]
@@ -210,9 +238,15 @@ def render_md(r: dict) -> str:
     for row in s["checker_selftest"]["rows"]:
         if not row["correct"]:
             fails.append(f"- checker missed {row['id']} ({row['label']}): {row['what']}")
+    for row in s["rules_selftest"]["rows"]:
+        if not row["correct"]:
+            fails.append(f"- rules {'missed' if row['expected_rule'] else 'false alarm on'} {row['id']} ({row['what']}): fired {row['fired']}")
     for row in s.get("tier1_numeric", {}).get("rows", []):
         if not row["pass"]:
             fails.append(f"- {row['id']} {row['date']} {row['field']} {row['symbol'] or ''}: expected {row['expected']}, got {row['got']}")
+    for row in s.get("rules", {}).get("rows", []):
+        for prob in row["problems"]:
+            fails.append(f"- {row['rule']} {row['date']}: {prob}")
     for row in s.get("tier2_qualitative", {}).get("rows", []):
         if not row["pass"]:
             fails.append(f"- {row['id']} {row['date']}: {row['requirement']} — {row['reason']}")
@@ -267,7 +301,8 @@ def main() -> int:
     a = ap.parse_args()
     if a.cmd == "preflight":
         traps, facts = load("traps"), load("facts")
-        report = {"stages": {"reference": stage_reference(), "checker_selftest": stage_checker_selftest(traps, facts)}}
+        report = {"stages": {"reference": stage_reference(), "checker_selftest": stage_checker_selftest(traps, facts),
+                             "rules_selftest": stage_rules_selftest(traps)}}
         if not all(v["passed"] for v in report["stages"].values()):
             report["blocked_at"] = "preflight"
         return finish(report, [])

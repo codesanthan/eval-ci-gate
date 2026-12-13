@@ -72,3 +72,8 @@ No live trading, no real customer data, no production deployment. The other 11 p
 | Judge trusted implicitly | Judge tested against labeled traps, plus a stability run | An unmeasured judge makes a flaky gate |
 | Latency gated | Latency and cost gated | Leaders own what the safety net costs |
 | Nov 16 trap implied verified | Labeled `incident_report_unverified` | Its true value isn't among the verified closes |
+
+## Addendum (v2.1): written-down rules
+
+Added after the first green build: [SPEC.md](SPEC.md) lists what "correct" means rule by rule, and every rule code can decide moved from the LLM judge into deterministic checks (`src/evalgate/rules.py`, stage 3b, 100% threshold). The judge now grades headline and narrative together. Why: REGRESSIONS.md, runs 6–10.
+

@@ -10,7 +10,7 @@ RUBRIC_PATH = ROOT / "prompts" / "judge.md"
 
 # Applied to every narrative, on top of each day's specific criteria.
 UNIVERSAL_CRITERIA = [
-    {"id": "faithful", "requirement": "States no cause, news, earnings, sector story or number that is absent from the snapshot."},
+    {"id": "faithful", "requirement": "States no cause, news, earnings, sector story or other claim that is absent from the snapshot."},
     {"id": "direction", "requirement": "Every statement about direction (up/down/flat) matches the sign of the corresponding move in the snapshot."},
 ]
 
@@ -30,6 +30,11 @@ SCHEMA = {
     "required": ["results"],
     "additionalProperties": False,
 }
+
+
+def text_of(summary: dict) -> str:
+    """What a reader sees. The headline is held to the same standard as the narrative."""
+    return f"Headline: {summary.get('headline') or ''}\nNarrative: {summary.get('narrative') or ''}"
 
 
 def grade(snapshot: dict, narrative: str, criteria: list[dict]) -> tuple[dict[str, dict], llm.CallStats]:

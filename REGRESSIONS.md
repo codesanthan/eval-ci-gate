@@ -1,6 +1,6 @@
 # Regressions the gate caught during the build
 
-Five runs, in order. Full reports are in `reports/`. All runs used NVIDIA Nemotron (`nvidia/nemotron-3-ultra-550b-a55b`) as both summarizer and judge, on the NVIDIA API Catalog free tier ($0.00, about 44K tokens and 28 calls per full run).
+Ten runs, in order. Full reports are in `reports/`. All runs used NVIDIA Nemotron (`nvidia/nemotron-3-ultra-550b-a55b`) as both summarizer and judge, on the NVIDIA API Catalog free tier ($0.00, about 44K tokens and 28 calls per full run).
 
 | # | Change | Result | Caught by | Report |
 |---|---|---|---|---|
@@ -9,6 +9,11 @@ Five runs, in order. Full reports are in `reports/`. All runs used NVIDIA Nemotr
 | 3 | Deliberate: "round every percentage to one decimal place" | **FAIL**: Tier 1 77.2% | number checker | `03-regression-prompt.md` |
 | 4 | Deliberate: pipeline uses a stale prior close | **FAIL**: blocked at preflight, $0 | reference check | `04-regression-stale-prior-close.md` |
 | 5 | Both reverted, VIX edge case fixed | PASS, 100% on every gate | n/a | `05-after-revert.md` |
+| 6 | Rules written down in SPEC.md and checked in code | **FAIL**: rules 93.8% | code rules R3, R4, R5 | `06-rules-added.md` |
+| 7 | Prompt: headline numbers must be exact | **FAIL**: rules 96.9% | R4 (plus one false alarm of mine, R6) | `07-headline-fix.md` |
+| 8 | Same, repeated | **FAIL**: rules 98.4% | R4 | `08-headline-fix-repeat.md` |
+| 9 | Prompt: no ranges in the headline | PASS, 100% on every gate | n/a | `09-range-fix.md` |
+| 10 | Same, repeated | PASS, 100% on every gate | n/a | `10-range-fix-repeat.md` |
 
 ## 1. The baseline failed, and v1 would have shipped it
 
@@ -48,6 +53,27 @@ This reproduces the production incident: % moves computed against the wrong prio
 The model eval would have caught this too, but more slowly and at a cost. The cheap check runs first.
 
 **A limit worth stating:** the check can only catch a stale reference where both closes exist in the data. On 11/23, the stale reference date (11/19) isn't in the dataset, so the pipeline falls back to the source % and the bug is invisible there.
+
+## 6–10. Writing the rules down found what a passing gate missed
+
+Run 5 scored 100% on every gate. I then wrote down what "correct" means ([SPEC.md](SPEC.md)) and moved every rule that code can decide out of the LLM judge and into deterministic checks. Replayed over run 5's saved output, the new rules failed it:
+
+```
+2026-11-20 headline: "SPX drops 3.7% as NVDA slides 14%"          NVDA was -14.01%
+2026-12-10 headline: "Major indices fall over 2.9% as NVDA drops 5.5%"   NVDA was -5.46%
+```
+
+The headline is the line most people read, and no stage was checking it. Tier 1 read only the structured fields, and the judge saw only the narrative. That's the Nov 16 class of error (a printed number that doesn't match the source), shipping on a 100% green build.
+
+**Run 6** (live, rules on, prompt unchanged) failed on the same rounding, and on something worse. On 12/04, which has no VIX, the narrative said **"the VIX closed at null"** again, despite the prompt fix from run 3. The judge flagged it, but Tier 2 still scored 94.7% against an 85% bar. **The old gate would have passed run 6.** Under the new gate, code rules R3 and R5 block it on every run.
+
+**Runs 7–8:** after a prompt fix for exact headline numbers, the model found a new way to round: "Major indexes fall 2.9% to 3.3%". It failed both times, so this was consistent behavior, not noise. **Runs 9–10:** after banning ranges, both runs passed every gate.
+
+**One false alarm of mine.** In run 7, rule R6 joined the headline's last item ("DJI -0.31%") to the narrative's first sentence ("The S&P 500 rose…") and reported the Dow as up. The rule self-test missed it because its good controls are narrative-only. Fixed, with a test for the headline/narrative boundary. A deterministic rule can still be wrong; it's just wrong the same way every time, so one failure message was enough to find it.
+
+**The cost.** Exact numbers made the headlines read like tickers ("SPX −2.91%, NDX −3.25%, DJI −3.13%; NVDA −5.46%"). That's a product trade-off, recorded in SPEC.md under "Not enforced, on purpose".
+
+**What moved from judge to code:** numbers in prose, the VIX rule, placeholders, structure, and direction words about named instruments. The judge still makes 8 calls per run, because it grades each day in a single call. The change is in what it's asked: only the rules that need judgment, now on headline and narrative together.
 
 ## A mistake of mine the design now prevents
 
