@@ -226,6 +226,11 @@ def render_md(r: dict) -> str:
 
 def calibrate(runs: int) -> int:
     from . import judge
+    # Calibrating against corrupted snapshots would blame the judge for a data bug.
+    problems = pipeline.reference_check()
+    if problems:
+        print("Refusing to calibrate: reference check failed.\n" + "\n".join(problems))
+        return 1
     qual, traps = load("qualitative"), load("traps")
     narr = [t for t in traps if t["kind"] == "narrative"]
     flags: dict[str, list[bool]] = {t["id"]: [] for t in narr}

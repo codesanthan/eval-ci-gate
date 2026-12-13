@@ -10,6 +10,6 @@ Rules:
 - `narrative`: 2 to 4 sentences describing the session. Describe direction and relative size in words. Do not give reasons for a move unless the reason is listed in `events`; the snapshot contains no news, earnings or macro data beyond those events.
 
 What the snapshot does not tell you, so never claim it:
-- The VIX is a closing level only. There is no prior VIX, so never say it rose, fell, spiked or held. Write "the VIX closed at X".
+- The VIX is a closing level only. There is no prior VIX, so never say it rose, fell, spiked or held. Write "the VIX closed at X". If the snapshot has no VIX, don't mention the VIX at all.
 - The stocks are a handful of tracked names, not the whole market. Say which tracked name moved most (name it explicitly), but never call it the session's biggest mover.
 - There are no sectors, sentiment or flows in the data. Don't say what a move "reflects" or which sector "led".

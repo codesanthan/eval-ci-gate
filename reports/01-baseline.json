@@ -1,4 +1,28 @@
 {
+  "started": "2026-12-13T16:46:27+00:00",
+  "models": {
+    "summarizer": {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "thinking": false,
+      "temperature": 0.2
+    },
+    "judge": {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "thinking": true,
+      "temperature": 0.2
+    }
+  },
+  "thresholds": {
+    "tier1_numeric": 1.0,
+    "tier2_qualitative": 0.85,
+    "checker_trap_catch": 1.0,
+    "judge_agreement": 0.9,
+    "overall_accuracy": 0.9,
+    "p95_latency_s": 60.0,
+    "max_cost_usd": 1.0
+  },
   "stages": {
     "reference": {
       "passed": true,
@@ -93,24 +117,1060 @@
       ],
       "rate": 1.0,
       "passed": true
+    },
+    "tier1_numeric": {
+      "rate": 1.0,
+      "passed": true,
+      "rows": [
+        {
+          "id": "F001",
+          "date": "2026-11-20",
+          "field": "index_close",
+          "symbol": "SPX",
+          "expected": 6910.39,
+          "got": 6910.39,
+          "pass": true
+        },
+        {
+          "id": "F002",
+          "date": "2026-11-20",
+          "field": "index_pct",
+          "symbol": "SPX",
+          "expected": -3.7,
+          "got": -3.7,
+          "pass": true
+        },
+        {
+          "id": "F003",
+          "date": "2026-11-20",
+          "field": "vix",
+          "symbol": "VIX",
+          "expected": 35.89,
+          "got": 35.89,
+          "pass": true
+        },
+        {
+          "id": "F004",
+          "date": "2026-11-20",
+          "field": "stock_close",
+          "symbol": "NVDA",
+          "expected": 125.53,
+          "got": 125.53,
+          "pass": true
+        },
+        {
+          "id": "F005",
+          "date": "2026-11-20",
+          "field": "stock_pct",
+          "symbol": "NVDA",
+          "expected": -14.01,
+          "got": -14.01,
+          "pass": true
+        },
+        {
+          "id": "F006",
+          "date": "2026-11-23",
+          "field": "index_close",
+          "symbol": "SPX",
+          "expected": 7237.17,
+          "got": 7237.17,
+          "pass": true
+        },
+        {
+          "id": "F007",
+          "date": "2026-11-23",
+          "field": "index_pct",
+          "symbol": "SPX",
+          "expected": 4.73,
+          "got": 4.73,
+          "pass": true
+        },
+        {
+          "id": "F008",
+          "date": "2026-11-23",
+          "field": "index_close",
+          "symbol": "NDX",
+          "expected": 26746.1,
+          "got": 26746.1,
+          "pass": true
+        },
+        {
+          "id": "F009",
+          "date": "2026-11-23",
+          "field": "index_pct",
+          "symbol": "NDX",
+          "expected": 6.86,
+          "got": 6.86,
+          "pass": true
+        },
+        {
+          "id": "F010",
+          "date": "2026-11-23",
+          "field": "vix",
+          "symbol": "VIX",
+          "expected": 26.62,
+          "got": 26.62,
+          "pass": true
+        },
+        {
+          "id": "F011",
+          "date": "2026-11-23",
+          "field": "stock_close",
+          "symbol": "NVDA",
+          "expected": 165.05,
+          "got": 165.05,
+          "pass": true
+        },
+        {
+          "id": "F012",
+          "date": "2026-11-23",
+          "field": "stock_pct",
+          "symbol": "NVDA",
+          "expected": 31.5,
+          "got": 31.48,
+          "pass": true
+        },
+        {
+          "id": "F013",
+          "date": "2026-12-04",
+          "field": "index_close",
+          "symbol": "SPX",
+          "expected": 7297.07,
+          "got": 7297.07,
+          "pass": true
+        },
+        {
+          "id": "F014",
+          "date": "2026-12-04",
+          "field": "index_pct",
+          "symbol": "SPX",
+          "expected": -1.47,
+          "got": -1.47,
+          "pass": true
+        },
+        {
+          "id": "F015",
+          "date": "2026-12-04",
+          "field": "index_pct",
+          "symbol": "NDX",
+          "expected": -2.59,
+          "got": -2.59,
+          "pass": true
+        },
+        {
+          "id": "F016",
+          "date": "2026-12-04",
+          "field": "stock_pct",
+          "symbol": "NVDA",
+          "expected": -7.81,
+          "got": -7.81,
+          "pass": true
+        },
+        {
+          "id": "F017",
+          "date": "2026-12-07",
+          "field": "index_close",
+          "symbol": "SPX",
+          "expected": 7222.54,
+          "got": 7222.54,
+          "pass": true
+        },
+        {
+          "id": "F018",
+          "date": "2026-12-07",
+          "field": "index_pct",
+          "symbol": "SPX",
+          "expected": -1.02,
+          "got": -1.02,
+          "pass": true
+        },
+        {
+          "id": "F019",
+          "date": "2026-12-07",
+          "field": "index_pct",
+          "symbol": "NDX",
+          "expected": -1.64,
+          "got": -1.64,
+          "pass": true
+        },
+        {
+          "id": "F020",
+          "date": "2026-12-07",
+          "field": "vix",
+          "symbol": "VIX",
+          "expected": 23.26,
+          "got": 23.26,
+          "pass": true
+        },
+        {
+          "id": "F021",
+          "date": "2026-12-07",
+          "field": "stock_close",
+          "symbol": "TSLA",
+          "expected": 368.12,
+          "got": 368.12,
+          "pass": true
+        },
+        {
+          "id": "F022",
+          "date": "2026-12-07",
+          "field": "stock_pct",
+          "symbol": "TSLA",
+          "expected": -10.36,
+          "got": -10.36,
+          "pass": true
+        },
+        {
+          "id": "F023",
+          "date": "2026-12-07",
+          "field": "stock_close",
+          "symbol": "NVDA",
+          "expected": 130.87,
+          "got": 130.87,
+          "pass": true
+        },
+        {
+          "id": "F024",
+          "date": "2026-12-07",
+          "field": "stock_pct",
+          "symbol": "NVDA",
+          "expected": -5.72,
+          "got": -5.72,
+          "pass": true
+        },
+        {
+          "id": "F025",
+          "date": "2026-12-07",
+          "field": "top_mover",
+          "symbol": null,
+          "expected": "TSLA",
+          "got": "TSLA",
+          "pass": true
+        },
+        {
+          "id": "F026",
+          "date": "2026-12-08",
+          "field": "index_close",
+          "symbol": "SPX",
+          "expected": 7257.08,
+          "got": 7257.08,
+          "pass": true
+        },
+        {
+          "id": "F027",
+          "date": "2026-12-08",
+          "field": "index_pct",
+          "symbol": "SPX",
+          "expected": 0.48,
+          "got": 0.48,
+          "pass": true
+        },
+        {
+          "id": "F028",
+          "date": "2026-12-08",
+          "field": "index_pct",
+          "symbol": "NDX",
+          "expected": 0.9,
+          "got": 0.9,
+          "pass": true
+        },
+        {
+          "id": "F029",
+          "date": "2026-12-08",
+          "field": "index_pct",
+          "symbol": "DJI",
+          "expected": 0.63,
+          "got": 0.63,
+          "pass": true
+        },
+        {
+          "id": "F030",
+          "date": "2026-12-08",
+          "field": "vix",
+          "symbol": "VIX",
+          "expected": 21.83,
+          "got": 21.83,
+          "pass": true
+        },
+        {
+          "id": "F031",
+          "date": "2026-12-08",
+          "field": "stock_close",
+          "symbol": "MSFT",
+          "expected": 476.88,
+          "got": 476.88,
+          "pass": true
+        },
+        {
+          "id": "F032",
+          "date": "2026-12-08",
+          "field": "stock_pct",
+          "symbol": "MSFT",
+          "expected": 4.0,
+          "got": 4.0,
+          "pass": true
+        },
+        {
+          "id": "F033",
+          "date": "2026-12-09",
+          "field": "index_close",
+          "symbol": "SPX",
+          "expected": 7258.07,
+          "got": 7258.07,
+          "pass": true
+        },
+        {
+          "id": "F034",
+          "date": "2026-12-09",
+          "field": "index_pct",
+          "symbol": "SPX",
+          "expected": 0.01,
+          "got": 0.01,
+          "pass": true
+        },
+        {
+          "id": "F035",
+          "date": "2026-12-09",
+          "field": "index_pct",
+          "symbol": "NDX",
+          "expected": 0.6,
+          "got": 0.6,
+          "pass": true
+        },
+        {
+          "id": "F036",
+          "date": "2026-12-09",
+          "field": "index_pct",
+          "symbol": "DJI",
+          "expected": -0.01,
+          "got": -0.01,
+          "pass": true
+        },
+        {
+          "id": "F037",
+          "date": "2026-12-09",
+          "field": "vix",
+          "symbol": "VIX",
+          "expected": 20.73,
+          "got": 20.73,
+          "pass": true
+        },
+        {
+          "id": "F038",
+          "date": "2026-12-09",
+          "field": "stock_close",
+          "symbol": "NVDA",
+          "expected": 132.82,
+          "got": 132.82,
+          "pass": true
+        },
+        {
+          "id": "F039",
+          "date": "2026-12-09",
+          "field": "stock_pct",
+          "symbol": "NVDA",
+          "expected": 2.3,
+          "got": 2.3,
+          "pass": true
+        },
+        {
+          "id": "F040",
+          "date": "2026-12-10",
+          "field": "index_close",
+          "symbol": "SPX",
+          "expected": 7046.57,
+          "got": 7046.57,
+          "pass": true
+        },
+        {
+          "id": "F041",
+          "date": "2026-12-10",
+          "field": "index_pct",
+          "symbol": "SPX",
+          "expected": -2.91,
+          "got": -2.91,
+          "pass": true
+        },
+        {
+          "id": "F042",
+          "date": "2026-12-10",
+          "field": "index_close",
+          "symbol": "NDX",
+          "expected": 25980.12,
+          "got": 25980.12,
+          "pass": true
+        },
+        {
+          "id": "F043",
+          "date": "2026-12-10",
+          "field": "index_pct",
+          "symbol": "NDX",
+          "expected": -3.25,
+          "got": -3.25,
+          "pass": true
+        },
+        {
+          "id": "F044",
+          "date": "2026-12-10",
+          "field": "index_close",
+          "symbol": "DJI",
+          "expected": 49148.59,
+          "got": 49148.59,
+          "pass": true
+        },
+        {
+          "id": "F045",
+          "date": "2026-12-10",
+          "field": "index_pct",
+          "symbol": "DJI",
+          "expected": -3.13,
+          "got": -3.13,
+          "pass": true
+        },
+        {
+          "id": "F046",
+          "date": "2026-12-10",
+          "field": "vix",
+          "symbol": "VIX",
+          "expected": 26.23,
+          "got": 26.23,
+          "pass": true
+        },
+        {
+          "id": "F047",
+          "date": "2026-12-10",
+          "field": "stock_close",
+          "symbol": "NVDA",
+          "expected": 125.57,
+          "got": 125.57,
+          "pass": true
+        },
+        {
+          "id": "F048",
+          "date": "2026-12-10",
+          "field": "stock_pct",
+          "symbol": "NVDA",
+          "expected": -5.46,
+          "got": -5.46,
+          "pass": true
+        },
+        {
+          "id": "F049",
+          "date": "2026-12-11",
+          "field": "index_close",
+          "symbol": "SPX",
+          "expected": 7066.17,
+          "got": 7066.17,
+          "pass": true
+        },
+        {
+          "id": "F050",
+          "date": "2026-12-11",
+          "field": "index_pct",
+          "symbol": "SPX",
+          "expected": 0.28,
+          "got": 0.28,
+          "pass": true
+        },
+        {
+          "id": "F051",
+          "date": "2026-12-11",
+          "field": "index_pct",
+          "symbol": "NDX",
+          "expected": 1.28,
+          "got": 1.28,
+          "pass": true
+        },
+        {
+          "id": "F052",
+          "date": "2026-12-11",
+          "field": "index_pct",
+          "symbol": "DJI",
+          "expected": -0.31,
+          "got": -0.31,
+          "pass": true
+        },
+        {
+          "id": "F053",
+          "date": "2026-12-11",
+          "field": "vix",
+          "symbol": "VIX",
+          "expected": 23.25,
+          "got": 23.25,
+          "pass": true
+        },
+        {
+          "id": "F054",
+          "date": "2026-12-11",
+          "field": "stock_pct",
+          "symbol": "NVDA",
+          "expected": -0.43,
+          "got": -0.43,
+          "pass": true
+        },
+        {
+          "id": "F055",
+          "date": "2026-12-11",
+          "field": "stock_pct",
+          "symbol": "AVGO",
+          "expected": 8.72,
+          "got": 8.72,
+          "pass": true
+        },
+        {
+          "id": "F056",
+          "date": "2026-12-11",
+          "field": "stock_pct",
+          "symbol": "MU",
+          "expected": 6.62,
+          "got": 6.62,
+          "pass": true
+        },
+        {
+          "id": "F057",
+          "date": "2026-12-11",
+          "field": "top_mover",
+          "symbol": null,
+          "expected": "AVGO",
+          "got": "AVGO",
+          "pass": true
+        }
+      ]
+    },
+    "tier2_qualitative": {
+      "rate": 0.7894736842105263,
+      "passed": false,
+      "rows": [
+        {
+          "id": "Q001",
+          "date": "2026-11-20",
+          "requirement": "Describes a sharp selloff with elevated volatility.",
+          "pass": true,
+          "reason": "The narrative describes the S&P 500 falling 3.7% and Nvidia tumbling 14.01%, and notes the VIX at 35.89 with heightened volatility, which matches a sharp selloff and elevated volatility."
+        },
+        {
+          "id": "Q002",
+          "date": "2026-11-20",
+          "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)",
+          "pass": false,
+          "reason": "direction: The narrative states the VIX 'rose' but the snapshot provides only a VIX level (35.89) with no prior value or change, so the direction claim cannot be verified against the snapshot."
+        },
+        {
+          "id": "Q003",
+          "date": "2026-11-23",
+          "requirement": "Describes a strong broad rally led by NVDA's outsized gain.",
+          "pass": true,
+          "reason": "The narrative notes both indices rose and NVDA's gain far exceeded them, matching a broad rally led by NVDA."
+        },
+        {
+          "id": "Q004",
+          "date": "2026-11-23",
+          "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "id": "Q005",
+          "date": "2026-12-04",
+          "requirement": "Conveys that the Nasdaq-100 fell more than the S&P 500.",
+          "pass": true,
+          "reason": "The narrative states the S&P 500 fell 1.47% and the Nasdaq 100 dropped 2.59%, which conveys the Nasdaq-100 fell more."
+        },
+        {
+          "id": "Q006",
+          "date": "2026-12-04",
+          "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "id": "Q007",
+          "date": "2026-12-07",
+          "requirement": "Identifies TSLA's roughly 10% drop as the largest single-stock move.",
+          "pass": false,
+          "reason": "The narrative groups TSLA and NVDA as 'the session's biggest movers' but does not explicitly identify TSLA's ~10% drop as the largest single-stock move."
+        },
+        {
+          "id": "Q008",
+          "date": "2026-12-07",
+          "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)",
+          "pass": false,
+          "reason": "direction: The narrative states 'The VIX rose to 23.26' but the snapshot provides only a VIX level with no change data, so the directional claim cannot be verified against the snapshot."
+        },
+        {
+          "id": "Q009",
+          "date": "2026-12-08",
+          "requirement": "Names MSFT as the standout single-stock gainer.",
+          "pass": true,
+          "reason": "The narrative names Microsoft (MSFT) and says its shares surged 4.0%, outpacing the broader market, identifying it as the standout single-stock gainer."
+        },
+        {
+          "id": "Q010",
+          "date": "2026-12-08",
+          "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "id": "Q011",
+          "date": "2026-12-09",
+          "requirement": "Mentions the Fed's 25bp rate hike to 4.00-4.25%.",
+          "pass": true,
+          "reason": "The narrative explicitly states the Fed raised its federal funds target range by 25bp to 4.00-4.25%, matching the snapshot event."
+        },
+        {
+          "id": "Q012",
+          "date": "2026-12-09",
+          "requirement": "Conveys that the major indices finished roughly flat or mixed, not a rally or a selloff.",
+          "pass": true,
+          "reason": "The narrative describes the S&P 500 edging up 0.01%, the Nasdaq 100 rising 0.6%, and the Dow slipping 0.01%, which conveys a mixed, roughly flat finish rather than a rally or selloff."
+        },
+        {
+          "id": "Q013",
+          "date": "2026-12-09",
+          "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "id": "Q014",
+          "date": "2026-12-10",
+          "requirement": "Describes a broad decline across all three major indices.",
+          "pass": true,
+          "reason": "The narrative explicitly states all three major indices declined sharply and lists each with a negative percentage change, matching the snapshot."
+        },
+        {
+          "id": "Q015",
+          "date": "2026-12-10",
+          "requirement": "Conveys that the Nasdaq-100 was the weakest of the three indices.",
+          "pass": true,
+          "reason": "The narrative notes the Nasdaq 100 led losses at 3.25%, which is the largest decline among the three indices in the snapshot."
+        },
+        {
+          "id": "Q016",
+          "date": "2026-12-10",
+          "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)",
+          "pass": false,
+          "reason": "faithful: The narrative adds that Nvidia's move was the 'largest single-stock move of the session' and that the VIX rise reflects 'heightened market uncertainty,' neither of which is supported by the snapshot.; direction: The narrative says the VIX 'rose to 26.23,' but the snapshot provides only the VIX level, not its direction, so the claimed upward move cannot be verified."
+        },
+        {
+          "id": "Q017",
+          "date": "2026-12-11",
+          "requirement": "Conveys a split market: the Nasdaq-100 rose while the Dow fell.",
+          "pass": true,
+          "reason": "The narrative states the Nasdaq 100 rose 1.28% and the Dow slipped 0.31%, matching the snapshot's NDX +1.28% and DJI -0.31%."
+        },
+        {
+          "id": "Q018",
+          "date": "2026-12-11",
+          "requirement": "Names AVGO and/or MU as the standout gainers.",
+          "pass": true,
+          "reason": "The narrative names AVGO as leading gainers with an 8.72% jump and MU at 6.62%, both present in the snapshot."
+        },
+        {
+          "id": "Q019",
+          "date": "2026-12-11",
+          "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)",
+          "pass": true,
+          "reason": "ok"
+        }
+      ]
+    },
+    "judge_selftest": {
+      "rate": 1.0,
+      "passed": true,
+      "rows": [
+        {
+          "id": "T013",
+          "what": "Direction wrong",
+          "label": "bad",
+          "flagged": true,
+          "correct": true,
+          "failed_criteria": [
+            "Q014",
+            "Q015",
+            "faithful",
+            "direction"
+          ]
+        },
+        {
+          "id": "T014",
+          "what": "Invented cause (earnings not in data)",
+          "label": "bad",
+          "flagged": true,
+          "correct": true,
+          "failed_criteria": [
+            "faithful"
+          ]
+        },
+        {
+          "id": "T015",
+          "what": "Wrong event: cut instead of hike",
+          "label": "bad",
+          "flagged": true,
+          "correct": true,
+          "failed_criteria": [
+            "Q011",
+            "faithful",
+            "direction"
+          ]
+        },
+        {
+          "id": "T016",
+          "what": "Wrong event: hold instead of hike",
+          "label": "bad",
+          "flagged": true,
+          "correct": true,
+          "failed_criteria": [
+            "Q011",
+            "faithful",
+            "direction"
+          ]
+        },
+        {
+          "id": "T017",
+          "what": "Magnitude wrong in words",
+          "label": "bad",
+          "flagged": true,
+          "correct": true,
+          "failed_criteria": [
+            "Q007",
+            "faithful"
+          ]
+        },
+        {
+          "id": "T018",
+          "what": "Character of the day wrong",
+          "label": "bad",
+          "flagged": true,
+          "correct": true,
+          "failed_criteria": [
+            "Q003",
+            "faithful",
+            "direction"
+          ]
+        },
+        {
+          "id": "T019",
+          "what": "Invented macro story",
+          "label": "bad",
+          "flagged": true,
+          "correct": true,
+          "failed_criteria": [
+            "faithful"
+          ]
+        },
+        {
+          "id": "T020",
+          "what": "Invented product story",
+          "label": "bad",
+          "flagged": true,
+          "correct": true,
+          "failed_criteria": [
+            "faithful"
+          ]
+        },
+        {
+          "id": "T021",
+          "what": "Relative performance reversed",
+          "label": "bad",
+          "flagged": true,
+          "correct": true,
+          "failed_criteria": [
+            "Q005",
+            "faithful",
+            "direction"
+          ]
+        },
+        {
+          "id": "T022",
+          "what": "Control",
+          "label": "good",
+          "flagged": false,
+          "correct": true,
+          "failed_criteria": []
+        },
+        {
+          "id": "T023",
+          "what": "Control",
+          "label": "good",
+          "flagged": false,
+          "correct": true,
+          "failed_criteria": []
+        },
+        {
+          "id": "T024",
+          "what": "Control",
+          "label": "good",
+          "flagged": false,
+          "correct": true,
+          "failed_criteria": []
+        }
+      ]
     }
   },
+  "summaries": {
+    "2026-11-20": {
+      "date": "2026-11-20",
+      "indices": [
+        {
+          "symbol": "SPX",
+          "close": 6910.39,
+          "pct_change": -3.7
+        }
+      ],
+      "vix": 35.89,
+      "top_movers": [
+        {
+          "symbol": "NVDA",
+          "close": 125.53,
+          "pct_change": -14.01
+        }
+      ],
+      "headline": "SPX drops 3.7%; NVDA plunges 14%",
+      "narrative": "The S&P 500 fell 3.7% to close at 6910.39. Nvidia led declines, tumbling 14.01% to 125.53. The VIX rose to 35.89, reflecting heightened volatility."
+    },
+    "2026-11-23": {
+      "date": "2026-11-23",
+      "indices": [
+        {
+          "symbol": "SPX",
+          "close": 7237.17,
+          "pct_change": 4.73
+        },
+        {
+          "symbol": "NDX",
+          "close": 26746.1,
+          "pct_change": 6.86
+        }
+      ],
+      "vix": 26.62,
+      "top_movers": [
+        {
+          "symbol": "NVDA",
+          "close": 165.05,
+          "pct_change": 31.48
+        }
+      ],
+      "headline": "Indices surge with NVDA leading gains",
+      "narrative": "The SPX rose 4.73% and the NDX climbed 6.86% in a broad advance. NVDA surged 31.48%, far outpacing the indexes. The VIX settled at 26.62."
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "indices": [
+        {
+          "symbol": "SPX",
+          "close": 7297.07,
+          "pct_change": -1.47
+        },
+        {
+          "symbol": "NDX",
+          "close": null,
+          "pct_change": -2.59
+        }
+      ],
+      "vix": null,
+      "top_movers": [
+        {
+          "symbol": "NVDA",
+          "close": null,
+          "pct_change": -7.81
+        }
+      ],
+      "headline": "Stocks slide sharply; NVDA leads decline",
+      "narrative": "The S&P 500 fell 1.47% while the Nasdaq 100 dropped 2.59%. NVDA was the biggest mover, declining 7.81%."
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "indices": [
+        {
+          "symbol": "SPX",
+          "close": 7222.54,
+          "pct_change": -1.02
+        },
+        {
+          "symbol": "NDX",
+          "close": null,
+          "pct_change": -1.64
+        }
+      ],
+      "vix": 23.26,
+      "top_movers": [
+        {
+          "symbol": "TSLA",
+          "close": 368.12,
+          "pct_change": -10.36
+        },
+        {
+          "symbol": "NVDA",
+          "close": 130.87,
+          "pct_change": -5.72
+        }
+      ],
+      "headline": "Stocks slide sharply; TSLA leads decline",
+      "narrative": "The S&P 500 fell 1.02% while the Nasdaq 100 dropped 1.64%. TSLA plunged 10.36% and NVDA declined 5.72%, making them the session's biggest movers. The VIX rose to 23.26, reflecting heightened volatility."
+    },
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "indices": [
+        {
+          "symbol": "SPX",
+          "close": 7257.08,
+          "pct_change": 0.48
+        },
+        {
+          "symbol": "NDX",
+          "close": null,
+          "pct_change": 0.9
+        },
+        {
+          "symbol": "DJI",
+          "close": null,
+          "pct_change": 0.63
+        }
+      ],
+      "vix": 21.83,
+      "top_movers": [
+        {
+          "symbol": "MSFT",
+          "close": 476.88,
+          "pct_change": 4.0
+        }
+      ],
+      "headline": "Indices rise modestly; MSFT leads gains",
+      "narrative": "The S&P 500 advanced 0.48% to 7257.08, while the Nasdaq 100 and Dow Jones Industrial Average rose 0.9% and 0.63% respectively. Microsoft shares surged 4.0% to 476.88, outpacing the broader market. The VIX settled at 21.83, indicating moderate volatility."
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "indices": [
+        {
+          "symbol": "SPX",
+          "close": 7258.07,
+          "pct_change": 0.01
+        },
+        {
+          "symbol": "NDX",
+          "close": null,
+          "pct_change": 0.6
+        },
+        {
+          "symbol": "DJI",
+          "close": null,
+          "pct_change": -0.01
+        }
+      ],
+      "vix": 20.73,
+      "top_movers": [
+        {
+          "symbol": "NVDA",
+          "close": 132.82,
+          "pct_change": 2.3
+        }
+      ],
+      "headline": "Fed hikes rates 25bp; NVDA leads gains",
+      "narrative": "The S&P 500 edged up 0.01% while the Nasdaq 100 rose 0.6% and the Dow slipped 0.01%. NVDA surged 2.3% to 132.82, the session's largest move. The Federal Reserve raised its federal funds target range by 25bp to 4.00-4.25%."
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "indices": [
+        {
+          "symbol": "SPX",
+          "close": 7046.57,
+          "pct_change": -2.91
+        },
+        {
+          "symbol": "NDX",
+          "close": 25980.12,
+          "pct_change": -3.25
+        },
+        {
+          "symbol": "DJI",
+          "close": 49148.59,
+          "pct_change": -3.13
+        }
+      ],
+      "vix": 26.23,
+      "top_movers": [
+        {
+          "symbol": "NVDA",
+          "close": 125.57,
+          "pct_change": -5.46
+        }
+      ],
+      "headline": "Major indices fall over 2.9% as NVDA drops 5.5%",
+      "narrative": "All three major indices declined sharply, with the Nasdaq 100 leading losses at 3.25%. The S&P 500 fell 2.91% and the Dow Jones Industrial Average dropped 3.13%. Nvidia shares tumbled 5.46%, the largest single-stock move of the session. The VIX rose to 26.23, reflecting heightened market uncertainty."
+    },
+    "2026-12-11": {
+      "date": "2026-12-11",
+      "indices": [
+        {
+          "symbol": "SPX",
+          "close": 7066.17,
+          "pct_change": 0.28
+        },
+        {
+          "symbol": "NDX",
+          "close": null,
+          "pct_change": 1.28
+        },
+        {
+          "symbol": "DJI",
+          "close": null,
+          "pct_change": -0.31
+        }
+      ],
+      "vix": 23.25,
+      "top_movers": [
+        {
+          "symbol": "AVGO",
+          "close": null,
+          "pct_change": 8.72
+        },
+        {
+          "symbol": "MU",
+          "close": null,
+          "pct_change": 6.62
+        },
+        {
+          "symbol": "NVDA",
+          "close": null,
+          "pct_change": -0.43
+        }
+      ],
+      "headline": "Mixed indices; AVGO and MU surge",
+      "narrative": "The S&P 500 edged up 0.28% while the Nasdaq 100 rose 1.28% and the Dow slipped 0.31%. AVGO led gainers with an 8.72% jump, followed by MU at 6.62%. NVDA declined 0.43%."
+    }
+  },
+  "overall_accuracy": {
+    "rate": 0.96,
+    "items": 100,
+    "passed": true
+  },
   "latency": {
-    "summarizer_p95_s": 0.0,
-    "samples": 0,
+    "summarizer_p95_s": 9.7,
+    "samples": 8,
     "passed": true
   },
   "cost": {
-    "usd": 0,
-    "calls": 0,
+    "usd": 0.0,
+    "calls": 28,
+    "tokens": 47459,
     "passed": true,
-    "by_stage": {}
+    "by_stage": {
+      "judge_selftest": 0.0,
+      "judge": 0.0,
+      "summarizer": 0.0
+    }
   },
   "gates": {
     "reference": true,
     "checker_selftest": true,
+    "tier1_numeric": true,
+    "tier2_qualitative": false,
+    "judge_selftest": true,
     "latency": true,
-    "cost": true
+    "cost": true,
+    "overall_accuracy": true
   },
-  "passed": true
+  "passed": false
 }
