@@ -1,10 +1,18 @@
 # Every threshold here is a decision. The reasoning is in README.md#thresholds.
 
-[models]
-summarizer = "claude-sonnet-5-5"
-summarizer_effort = "low"      # copying numbers and writing 3 sentences; more effort buys nothing measurable
-judge = "claude-sonnet-5-5"
-judge_effort = "medium"
+# Provider per role. Both default to NVIDIA Nemotron via the NVIDIA API Catalog.
+# Switch a role to provider = "anthropic" (model "claude-sonnet-5-5", effort "low"/"medium") to use Claude.
+[models.summarizer]
+provider = "nvidia"
+model = "nvidia/nemotron-3-ultra-550b-a55b"
+thinking = false        # copying numbers and writing 3 sentences; reasoning buys nothing measurable
+temperature = 0.2
+
+[models.judge]
+provider = "nvidia"
+model = "nvidia/nemotron-3-ultra-550b-a55b"
+thinking = true         # grading is where reasoning earns its cost
+temperature = 0.2
 
 [thresholds]
 tier1_numeric = 1.00            # every number must be right; one wrong number was the incident
@@ -16,6 +24,7 @@ p95_latency_s = 60.0
 max_cost_usd = 1.00             # a gate that costs more than this per run gets skipped by humans
 
 # USD per million tokens. Thinking tokens bill as output.
+# Models with no entry here are reported at $0.00 (e.g. NVIDIA API Catalog free tier); tokens are still reported.
 [pricing."claude-opus-5-5"]
 input = 4.00
 output = 20.00

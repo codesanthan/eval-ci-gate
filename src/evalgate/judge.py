@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 
 from . import llm
-from .llm import CONFIG, ROOT
+from .llm import ROOT
 
 RUBRIC_PATH = ROOT / "prompts" / "judge.md"
 
@@ -40,8 +40,7 @@ def grade(snapshot: dict, narrative: str, criteria: list[dict]) -> tuple[dict[st
         visible[key] = [{k: v for k, v in r.items() if k != "pct_basis"} for r in snapshot[key]]
     payload = {"snapshot": visible, "narrative": narrative, "criteria": criteria}
     out, stats = llm.call_json(
-        model=CONFIG["models"]["judge"],
-        effort=CONFIG["models"]["judge_effort"],
+        role="judge",
         system=RUBRIC_PATH.read_text(),
         user=json.dumps(payload, indent=2),
         schema=SCHEMA,

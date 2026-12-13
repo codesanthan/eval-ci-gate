@@ -58,3 +58,22 @@ def test_tolerance(got, ok):
 def test_missing_symbol_fails_not_skips():
     fact = {"field": "stock_pct", "symbol": "MSFT", "expected": 4.0, "tolerance": 0.05}
     assert checks.check_fact({"top_movers": []}, fact)[0] is False
+
+
+def test_model_json_is_extracted_and_validated():
+    from evalgate import llm
+    from evalgate.judge import SCHEMA
+
+    text = '<think>hmm</think>\n```json\n{"results": [{"id": "x", "pass": true, "reason": "ok"}]}\n```'
+    assert llm._validate(llm._extract_json(text), SCHEMA)["results"][0]["pass"] is True
+    with pytest.raises(ValueError):
+        llm._validate({"results": [{"id": "x", "pass": "yes", "reason": "ok"}]}, SCHEMA)
+
+
+def test_summary_schema_rejects_missing_numbers():
+    from evalgate import llm
+    from evalgate.summarizer import SCHEMA
+
+    with pytest.raises(ValueError):
+        llm._validate({"date": "d", "indices": [{"symbol": "SPX", "pct_change": "0.28"}], "vix": None,
+                       "top_movers": [], "headline": "", "narrative": ""}, SCHEMA)

@@ -55,8 +55,8 @@ Given market data, produce the close summary (index closes, % moves, top movers,
 
 ## Defaults
 
-- Repo: public. Python, GitHub Actions, `ANTHROPIC_API_KEY` as a repo secret.
-- Models: Claude Sonnet 5.5 for both summarizer (effort low) and judge (effort medium), chosen for cost; configurable in `config.toml`. Server-side refusal fallback is on.
+- Repo: public. Python, GitHub Actions, `NVIDIA_API_KEY` as a repo secret.
+- Models: NVIDIA Nemotron (`nvidia/nemotron-3-ultra-550b-a55b`) via the NVIDIA API Catalog for both summarizer (thinking off) and judge (thinking on). Claude is a one-line switch per role in `config.toml`. Nemotron has no native schema-constrained output on this path, so every response is schema-validated, retried once with the error fed back, and fails the run if still invalid.
 
 ## Non-goals
 

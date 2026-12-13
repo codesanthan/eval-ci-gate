@@ -40,6 +40,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run eval gate
         env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: PYTHONPATH=src python -m evalgate.gate run
       - uses: actions/upload-artifact@v4

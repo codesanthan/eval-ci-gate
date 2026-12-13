@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 
 from . import llm
-from .llm import CONFIG, ROOT
+from .llm import ROOT
 
 PROMPT_PATH = ROOT / "prompts" / "summarizer.md"
 
@@ -36,8 +36,7 @@ def summarize(snapshot: dict) -> tuple[dict, llm.CallStats]:
     visible["indices"] = [{k: v for k, v in r.items() if k != "pct_basis"} for r in snapshot["indices"]]
     visible["stocks"] = [{k: v for k, v in r.items() if k != "pct_basis"} for r in snapshot["stocks"]]
     return llm.call_json(
-        model=CONFIG["models"]["summarizer"],
-        effort=CONFIG["models"]["summarizer_effort"],
+        role="summarizer",
         system=PROMPT_PATH.read_text(),
         user="Snapshot:\n" + json.dumps(visible, indent=2),
         schema=SCHEMA,

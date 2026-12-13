@@ -157,7 +157,8 @@ def finish(report: dict, calls: list[tuple[str, CallStats]]) -> int:
     cost = sum(c.cost_usd for _, c in calls)
     report["latency"] = {"summarizer_p95_s": round(p95(lat), 2), "samples": len(lat),
                          "passed": p95(lat) <= T["p95_latency_s"]}
-    report["cost"] = {"usd": round(cost, 4), "calls": len(calls), "passed": cost <= T["max_cost_usd"],
+    report["cost"] = {"usd": round(cost, 4), "calls": len(calls),
+                      "tokens": sum(c.input_tokens + c.output_tokens for _, c in calls), "passed": cost <= T["max_cost_usd"],
                       "by_stage": {k: round(sum(c.cost_usd for kk, c in calls if kk == k), 4) for k in {k for k, _ in calls}}}
     gates = {k: v["passed"] for k, v in report["stages"].items()}
     gates.update(latency=report["latency"]["passed"], cost=report["cost"]["passed"])
@@ -200,7 +201,7 @@ def render_md(r: dict) -> str:
         oa = r["overall_accuracy"]
         line(f"Overall ({oa['items']} items)", pct(oa["rate"]), pct(T["overall_accuracy"]), oa["passed"])
         line("Summarizer p95 latency", f"{r['latency']['summarizer_p95_s']}s (n={r['latency']['samples']})", f"{T['p95_latency_s']}s", r["latency"]["passed"])
-    line("Cost of this run", f"${r['cost']['usd']:.3f}", f"${T['max_cost_usd']:.2f}", r["cost"]["passed"])
+    line("Cost of this run", f"${r['cost']['usd']:.3f} ({r['cost']['tokens']:,} tokens, {r['cost']['calls']} calls)", f"${T['max_cost_usd']:.2f}", r["cost"]["passed"])
     out.append("")
 
     fails = []
