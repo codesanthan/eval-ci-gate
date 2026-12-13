@@ -4,18 +4,19 @@ A CI gate that blocks a bad model, prompt, data or code change from shipping, bu
 
 It exists because of a real failure: an hourly market brief printed **SPX −2.31%** when the true move was **−1.92%**. The model wasn't the problem. The % had been computed from the wrong prior close.
 
-**What it caught during the build:** [REGRESSIONS.md](REGRESSIONS.md). The short version: the first baseline scored 96% overall and would have passed a typical "≥90% accuracy" gate. This gate blocked it, because the model was inventing market direction the data didn't contain.
+**What it caught during the build:** [REGRESSIONS.md](REGRESSIONS.md). The short version: the first baseline scored 96% overall and would have passed a typical "≥90% accuracy" gate. This gate blocked it, because the model was inventing market direction the data didn't contain. Later, a build that passed every gate turned out to be printing rounded numbers in its headlines. It took writing down what "correct" means ([SPEC.md](SPEC.md)) to find it.
 
 ## How it works, in plain English
 
-Every pull request runs six checks, cheapest first. If a cheap check fails, the expensive ones never run.
+Every pull request runs these checks, cheapest first. If a free preflight check fails, no model is called.
 
 | Stage | Question | Who answers | Cost |
 |---|---|---|---|
 | 0 | Is the input data right? Every % move must match the verified source. | code | free |
-| 1 | Does the number checker actually catch wrong numbers? (planted errors) | code | free |
+| 1 | Do the code checks actually catch planted errors, and stay quiet on good text? | code | free |
 | 2 | Run the summarizer on 8 real trading days. | model | tokens |
 | 3 | **Tier 1:** is every number in every summary correct? | code | free |
+| 3b | **Rules:** does the text follow the written-down rules in [SPEC.md](SPEC.md)? (numbers in prose, VIX, direction, structure) | code | free |
 | 4 | **Tier 2:** does the narrative stick to the data and say what mattered? | LLM judge | tokens |
 | 5 | Does the judge agree with human labels? (planted good and bad narratives) | LLM judge | tokens |
 
@@ -36,6 +37,8 @@ The pipeline computes every % move and hands the model finished numbers. The mod
 | Tier 1: numbers | **100%** | One wrong number *was* the incident. A 90% bar means one in ten may be wrong. |
 | Tier 2: narrative | ≥ 85% | Some wording calls are arguable; a single debatable verdict shouldn't block a release. |
 | Checker self-test | 100% | A number checker that misses a planted error can't be trusted at all. |
+| Rules (SPEC.md) | 100% | Each rule is decidable by code, so "mostly" has no meaning. |
+| Rules self-test | 100% | Each rule catches its planted case and never fires on a good control. |
 | Judge agreement | ≥ 90% | An unmeasured judge makes a flaky gate. |
 | Overall (100 items) | ≥ 90% | Reported for continuity. It never decides alone; see run 1 in REGRESSIONS.md. |
 | p95 latency | ≤ 60s | An hourly brief has room, but a stuck call should fail loudly. |
@@ -47,7 +50,10 @@ A stale prior close is a data bug. The reference check catches it in 0.1 seconds
 **5. The eval has its own eval.**
 24 planted traps test the graders: known-bad summaries (wrong sign, decimal slip, invented earnings, the Fed "cut" instead of "hiked") and known-good controls, so a grader that fails everything doesn't look perfect. `calibrate` runs the judge 3 times to check its verdicts are stable.
 
-**6. Model-agnostic.**
+**6. Write down what "correct" means, then move every rule code can decide out of the judge.**
+[SPEC.md](SPEC.md) lists each rule, what enforces it, and who owns it. Doing this found three conflicts, including a golden item that contradicted the prompt, and a gap: nobody was checking the headline. Where code can't decide ("stocks rallied" names nothing), the rule abstains and the judge decides.
+
+**7. Model-agnostic.**
 The summarizer and the judge each pick their provider in `config.toml`. Today both run on NVIDIA Nemotron via the NVIDIA API Catalog; Claude is a one-line switch. Nemotron on this path has no schema-enforced output, so every response is validated against the schema and retried once with the error fed back. If it's still invalid, the run fails: a malformed answer is never silently accepted.
 
 ## The dataset: 100 items
@@ -69,8 +75,8 @@ The summarizer and the judge each pick their provider in `config.toml`. Today bo
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env            # add NVIDIA_API_KEY (or ANTHROPIC_API_KEY)
-.venv/bin/pytest -q             # free: 13 offline tests
-PYTHONPATH=src .venv/bin/python -m evalgate.gate preflight   # free: stages 0-1
+.venv/bin/pytest -q             # free: 37 offline tests
+PYTHONPATH=src .venv/bin/python -m evalgate.gate preflight   # free: stages 0-1 + rules self-test
 PYTHONPATH=src .venv/bin/python -m evalgate.gate run         # full gate
 PYTHONPATH=src .venv/bin/python -m evalgate.gate calibrate   # judge stability, 3 runs
 ```
@@ -86,6 +92,8 @@ prompts/summarizer.md     the system under test
 prompts/judge.md          the judge's rubric, written down rather than implied
 src/evalgate/pipeline.py  snapshot builder + reference check
 src/evalgate/checks.py    deterministic number checks
+src/evalgate/rules.py     the SPEC.md rules, checked in code
+SPEC.md                   what "correct" means, rule by rule, and what enforces each
 src/evalgate/judge.py     LLM judge, narrative only
 src/evalgate/gate.py      the gate
 reports/                  reports from the runs in REGRESSIONS.md

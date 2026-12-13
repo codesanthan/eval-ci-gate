@@ -4,7 +4,7 @@
 {"date": "2026-11-23", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q004"}
 {"date": "2026-12-04", "kind": "day_specific", "requirement": "Conveys that the Nasdaq-100 fell more than the S&P 500.", "id": "Q005"}
 {"date": "2026-12-04", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q006"}
-{"date": "2026-12-07", "kind": "day_specific", "requirement": "Identifies TSLA's roughly 10% drop as the largest single-stock move.", "id": "Q007"}
+{"date": "2026-12-07", "kind": "day_specific", "requirement": "Identifies TSLA's roughly 10% drop as the largest move among the tracked names.", "id": "Q007"}
 {"date": "2026-12-07", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q008"}
 {"date": "2026-12-08", "kind": "day_specific", "requirement": "Names MSFT as the standout single-stock gainer.", "id": "Q009"}
 {"date": "2026-12-08", "kind": "universal", "requirement": "faithful + direction (see judge.UNIVERSAL_CRITERIA)", "id": "Q010"}

@@ -57,7 +57,7 @@ QUALITATIVE = {
     "2026-11-20": ["Describes a sharp selloff with elevated volatility."],
     "2026-11-23": ["Describes a strong broad rally led by NVDA's outsized gain."],
     "2026-12-04": ["Conveys that the Nasdaq-100 fell more than the S&P 500."],
-    "2026-12-07": ["Identifies TSLA's roughly 10% drop as the largest single-stock move."],
+    "2026-12-07": ["Identifies TSLA's roughly 10% drop as the largest move among the tracked names."],
     "2026-12-08": ["Names MSFT as the standout single-stock gainer."],
     "2026-12-09": [
         "Mentions the Fed's 25bp rate hike to 4.00-4.25%.",
@@ -177,10 +177,22 @@ NARRATIVE_TRAPS = [
 ]
 
 
+# Bad narratives that a written-down rule (SPEC.md) must also catch in code, without the judge.
+# The rest need judgment (invented causes, wrong character of the day) and stay with the judge.
+CODE_RULE = {
+    "Direction wrong": "R6",
+    "Magnitude wrong in words": "R4",
+    "Invented macro story": "R5",
+}
+
+
 def build_traps(days: dict) -> list[dict]:
     traps = build_numeric_traps(days)
     for date, label, what, text in NARRATIVE_TRAPS:
-        traps.append(dict(date=date, kind="narrative", label=label, what=what, narrative=text, source="synthetic"))
+        tr = dict(date=date, kind="narrative", label=label, what=what, narrative=text, source="synthetic")
+        if what in CODE_RULE:
+            tr["code_rule"] = CODE_RULE[what]
+        traps.append(tr)
     for i, tr in enumerate(traps, 1):
         tr["id"] = f"T{i:03d}"
         tr["labeled_by"] = "drafted by Claude; owner to review"
