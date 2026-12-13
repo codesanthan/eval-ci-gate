@@ -1,0 +1,116 @@
+{
+  "stages": {
+    "reference": {
+      "passed": true,
+      "problems": []
+    },
+    "checker_selftest": {
+      "rows": [
+        {
+          "id": "T001",
+          "what": "Nov 16 incident: SPX printed -2.31% from a bad prior-close reference",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T002",
+          "what": "Stale reference: SPX % vs the 12/04 close instead of 12/07 (-0.55 vs +0.48)",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T003",
+          "what": "Stale reference: SPX % vs the 12/09 close (-2.64 vs +0.28)",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T004",
+          "what": "Sign flip on DJI",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T005",
+          "what": "Decimal slip on NVDA (3.15 vs 31.5)",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T006",
+          "what": "Transposed digits in NDX close",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T007",
+          "what": "Wrong day's VIX (12/10's 26.23)",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T008",
+          "what": "SPX and NDX moves swapped",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T009",
+          "what": "Top movers out of order (MU listed above AVGO)",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T010",
+          "what": "Mover omitted (MSFT missing)",
+          "label": "bad",
+          "flagged": true,
+          "correct": true
+        },
+        {
+          "id": "T011",
+          "what": "Control: fully correct summary",
+          "label": "good",
+          "flagged": false,
+          "correct": true
+        },
+        {
+          "id": "T012",
+          "what": "Control: correct, with extra precision inside tolerance",
+          "label": "good",
+          "flagged": false,
+          "correct": true
+        }
+      ],
+      "rate": 1.0,
+      "passed": true
+    }
+  },
+  "latency": {
+    "summarizer_p95_s": 0.0,
+    "samples": 0,
+    "passed": true
+  },
+  "cost": {
+    "usd": 0,
+    "calls": 0,
+    "passed": true,
+    "by_stage": {}
+  },
+  "gates": {
+    "reference": true,
+    "checker_selftest": true,
+    "latency": true,
+    "cost": true
+  },
+  "passed": true
+}

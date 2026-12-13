@@ -56,7 +56,7 @@ Given market data, produce the close summary (index closes, % moves, top movers,
 ## Defaults
 
 - Repo: public. Python, GitHub Actions, `ANTHROPIC_API_KEY` as a repo secret.
-- Models: Claude Opus 5.5 for both summarizer (effort low) and judge (effort medium), configurable in `config.toml`. Server-side refusal fallback is on.
+- Models: Claude Sonnet 5.5 for both summarizer (effort low) and judge (effort medium), chosen for cost; configurable in `config.toml`. Server-side refusal fallback is on.
 
 ## Non-goals
 

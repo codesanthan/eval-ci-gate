@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 import tomllib
 from dataclasses import dataclass
@@ -11,6 +12,14 @@ import anthropic
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = tomllib.loads((ROOT / "config.toml").read_text())
+
+# Local runs: read the key from a gitignored .env. In CI it comes from a repo secret.
+_env = ROOT / ".env"
+if _env.exists():
+    for _line in _env.read_text().splitlines():
+        _k, _, _v = _line.partition("=")
+        if _k.strip() == "ANTHROPIC_API_KEY" and _v.strip():
+            os.environ.setdefault("ANTHROPIC_API_KEY", _v.strip().strip("'\""))
 
 _client: anthropic.Anthropic | None = None
 
